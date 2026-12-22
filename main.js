@@ -247,10 +247,10 @@ for(let i=0;i<7;i++){
  rail.append(hanger)
 }
 const originals=[...rail.children]
-const seen=new Set(originals.map(node=>node.querySelector('img[src$=".png"]').src))
+const seen=new Set(originals.map(node=>node.querySelector('img[src$=".webp"]').src))
 const sources=[...files.slice(5).map(f=>f.firstElementChild),get('254:666').firstElementChild.firstElementChild]
 for(const source of sources){
- const img=source.querySelector('img[src$=".png"]')
+ const img=source.querySelector('img[src$=".webp"]')
  if(!img||seen.has(img.src))continue
  seen.add(img.src)
  const h=originals[rail.children.length%7].cloneNode(true)
@@ -276,6 +276,7 @@ for(const [i,h] of [...rail.children].entries()){
 const windows=['2660','2682','2697','2712','2717','2722'].map((id,i)=>
  layer(get('230:'+id),['42% 55%','73% 27%','69% 64%','8% 10%','19% 10%','29% 10%'][i]))
 const pairs=[[664,1380,-385,-135],[665,1379,-465,164],[666,1382,464,-146],[667,1381,473,158]]
+const swings=rail.getAnimations({subtree:true})
 const scenes=[]
 function pin(id,travel,render){
  const element=document.getElementById(id)
@@ -300,7 +301,7 @@ function sequence(id,travel,build){
   if(id==='result'){
    panel.inert=p<.47
    rail.style.setProperty('--drift',(-p*1520)+'px')
-   for(const a of rail.getAnimations({subtree:true})){
+   for(const a of swings){
     a.pause()
     a.currentTime=p*8000
    }
@@ -409,8 +410,8 @@ const portrait=hero.querySelector('img')
 const deck=['314:962','313:937','313:928','313:918'].map(get)
 const beats=[600,1000,1400,1800]
 const canvas=document.createElement('canvas')
-canvas.width=1024
-canvas.height=678
+canvas.width=innerWidth<700?640:1024
+canvas.height=Math.round(canvas.width*360/544)
 const ctx=canvas.getContext('2d')
 const smooth=t=>{t=clamp(t,1);return t*t*(3-2*t)}
 function poseAt(x,y,shake,lean){
@@ -427,7 +428,7 @@ function poseAt(x,y,shake,lean){
 const xs=[0,125,179,201,211,219,228,237,246,257,269,430]
 const ys=[0,63,94,106,118,129,140,151,166,184,204,222,235,247,261,283,310,345,360]
 function drawPose(shake,lean){
- const scale=1024/544
+ const scale=canvas.width/544
  ctx.resetTransform()
  ctx.clearRect(0,0,canvas.width,canvas.height)
  const points=ys.map(y=>xs.map(x=>poseAt(x,y,shake,lean)))
@@ -443,7 +444,9 @@ function drawPose(shake,lean){
   ctx.lineTo(x-sx,y+h+sy*2)
   ctx.closePath()
   ctx.clip()
-  ctx.drawImage(portrait,0,0,544,680)
+  const x0=Math.max(0,Math.min(x,x+w)-3),y0=Math.max(0,Math.min(y,y+h)-3)
+  const sw=Math.abs(w)+6,sh=Math.abs(h)+6,k=portrait.naturalWidth/544
+  ctx.drawImage(portrait,x0*k,y0*k,sw*k,sh*k,x0,y0,sw,sh)
   ctx.restore()
  }
  for(let j=1;j<ys.length;j++)for(let i=1;i<xs.length;i++){
@@ -461,7 +464,7 @@ async function toss(){
  try{
   await portrait.decode()
   if(!heroPanel.getBoundingClientRect().bottom||reduced.matches)return
-  let started
+  let started,previous=-100
   const flights=deck.map((card,i)=>{
    const dx=1004-card.offsetLeft-card.offsetWidth/2
    const dy=522-card.offsetTop-card.offsetHeight/2
@@ -491,7 +494,7 @@ async function toss(){
     const envelope=smooth(t/450)*smooth((2240-t)/450)
     const shake=Math.cos((t-600)*Math.PI/200)*envelope
     const lean=-Math.sin(t*Math.PI/1280)*smooth((2620-t)/650)
-    if(ctx)drawPose(shake,lean)
+    if(ctx){if(now-previous>=30){drawPose(shake,lean);previous=now}}
     else hero.style.rotate=(shake*.55+lean*.7)+'deg'
     requestAnimationFrame(tick)
    }
@@ -517,19 +520,8 @@ if(!reduced.matches){
 const curve=document.getElementById('profession-curve')
 const ribbon=document.getElementById('cards')
 const lengthPx=curve.getTotalLength()
-const stops=[
- [205,270,361],[213,530,283],[197,592,241],
- [230,940,74],[218,1232,468],[193,1395,69],[242,1730,175]
-].map(([id,x,y])=>{
- const card=get('246:'+id)
- let best=Infinity,at=0
- for(let d=0;d<lengthPx;d+=4){
-  const pt=curve.getPointAtLength(d)
-  const dist=(pt.x-x)**2+(pt.y-y)**2
-  if(dist<best){at=d/lengthPx;best=dist}
- }
- return {card,at}
-})
+const stops=[[205,.08],[213,.14],[197,.16],[230,.26],[218,.40],[193,.64],[242,.73]]
+ .map(([id,at])=>({card:get('246:'+id),at}))
 curve.style.strokeDasharray=lengthPx+' '+(lengthPx+90)
 pin('cards',125,progress=>{
  curve.style.strokeDashoffset=lengthPx*(1-progress)
