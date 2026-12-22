@@ -143,7 +143,7 @@ function change(f,inside){
 }
 function point(e){
  const r=desktop.getBoundingClientRect()
- return [(e.clientX-r.left)*1920/r.width,(e.clientY-r.top)*1080/r.height]
+ return [(e.clientX-r.left)*desktop.offsetWidth/r.width,(e.clientY-r.top)*desktop.offsetHeight/r.height]
 }
 function insideFolder(e){
  const r=folder.getBoundingClientRect()
@@ -174,8 +174,9 @@ function finish(e){
  drag=null
  folder.classList.remove('over','full')
  item.classList.remove('dragging')
- if(moved&&e.type==='pointerup')change(item,insideFolder(e))
+ if(e.type==="pointerup")change(item,moved?insideFolder(e):!chosen.includes(item))
  else arrange()
+ responsiveLayout()
 }
 for(const type of ['pointerup','pointercancel','lostpointercapture'])desktop.addEventListener(type,finish)
 desktop.addEventListener('keydown',e=>{
@@ -183,7 +184,7 @@ desktop.addEventListener('keydown',e=>{
  const f=e.target.closest('.file')
  if(f&&['Enter',' '].includes(e.key)){
   e.preventDefault()
-  if(!e.repeat)change(f,!chosen.includes(f))
+  if(!e.repeat){change(f,!chosen.includes(f));responsiveLayout()}
  }
 })
 arrange()
@@ -571,6 +572,108 @@ function queueScenes(){
 }
 addEventListener('scroll',queueScenes,{passive:true})
 addEventListener('resize',sizeScenes)
-addEventListener('pageshow',sizeScenes)
+addEventListener('pageshow',responsiveLayout)
 reduced.addEventListener('change',sizeScenes)
 sizeScenes()
+
+function group(nodes,name=''){
+ const wrap=document.createElement('div')
+ wrap.className='scene-group '+name
+ nodes[0].before(wrap)
+ wrap.append(...nodes)
+ return wrap
+}
+const coverArt=group([hero,...deck],'hero-picture')
+const laptop=group([...get('271:854').children].filter(n=>n!==signup),'laptop-picture')
+const note=group([get('215:1356')])
+const limbs=pairs.map(([c,h],i)=>group([get('254:'+c),get('215:'+h),document.querySelectorAll('.hand-zone')[i]]))
+const popupGroup=group([panel])
+const exampleGroups=windows.map(w=>group([w]))
+const wordGroup=group([get('230:2213')])
+const phone=get('215:1299')
+const notices=[...document.querySelectorAll('.notice')]
+const basePositions=notices.map(b=>b.style.cssText)
+function transformGroup(el,x,y,s=1){
+ el.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'
+}
+function responsiveLayout(){
+ const width=document.documentElement.clientWidth
+ const narrow=width<=1100,small=width<=680
+ 
+ const dimensions={
+  home:small?[1370,2090]:[1920,1080],format:[1300,1240],time:[1920,1850],
+  cards:[1920,1080],notes:[1250,1360],result:[1000,1270],
+  example:[900,1890],faq:[1180,small?1970:1720],
+  jobs:small?[1010,2350]:[1520,1630]
+ }
+ for(const [id,[w,h]] of Object.entries(dimensions)){
+  const section=document.getElementById(id)
+  const art=section.querySelector('.art')
+  const pinScene=section.parentElement.classList.contains('track')
+  const base=narrow? w:1920
+  const height=narrow?h:+section.style.getPropertyValue('--h')
+  const z=Math.min(width/base,pinScene&&!reduced.matches?innerHeight/height:Infinity)
+  section.style.width=base*z+'px'
+  section.style.height=height*z+'px'
+  section.style.setProperty('--scale',z)
+  art.style.top='0'
+  if(pinScene)section.parentElement.style.setProperty('--rest',Math.max(0,(innerHeight-z*height)/2)+'px')
+ }
+ for(const node of [coverArt,note,...limbs,popupGroup,...exampleGroups,wordGroup,laptop])node.style.transform=''
+ const footer=document.getElementById('end')
+ if(narrow){if(signup.parentElement!==footer)footer.prepend(signup)}
+ else if(signup.parentElement===footer)get('271:854').append(signup)
+ notices.forEach((b,i)=>b.style.cssText=basePositions[i])
+ phone.style.transform=''
+ get('314:971').style.marginLeft=''
+ for(const node of [rail,get('254:1019')])node.style.marginTop=''
+ desktop.style.background='white'
+ desktop.style.height=narrow?dimensions.jobs[1]+'px':'1080px'
+ desktop.style.width=narrow?dimensions.jobs[0]+'px':'1920px'
+ folder.style.left=folder.style.top=''
+ files.forEach(f=>f.style.transform='')
+ if(narrow){
+  if(small)transformGroup(coverArt,-680,902,1.09)
+  transformGroup(wordGroup,-310,-107)
+  detail.style.marginLeft='-310px'
+  transformGroup(note,-452,-22,1.16)
+  note.style.zIndex=1
+  const coords=[[-67,-76],[-116,407],[-380,-76],[-398,407]]
+  limbs.forEach((el,i)=>transformGroup(el,...coords[i],.88))
+  transformGroup(popupGroup,-774,65,.99)
+  rail.style.marginTop=get('254:1019').style.marginTop='-198px'
+  const layouts=[[-370,59,1.07],[-1150,1080,1.17],[-1270,851,1.3],[45,3,1.15],[82,3,1.15],[120,3,1.15]]
+  exampleGroups.forEach((el,i)=>transformGroup(el,...layouts[i]))
+  phone.style.transform='translate(-395px,'+(dimensions.faq[1]-1110)+'px)'
+  notices.forEach((b,i)=>{
+   const row=Math.floor(i/2)
+   Object.assign(b.style,{left:(i%2?666:34)+'px',width:'480px',height:(small?435:373)+'px',top:(72+row*(small?598:513)+(i%2?105:0))+'px'})
+  })
+  const cell=small?166:167
+  const cols=small?6:9
+  const rows=36/cols
+  folder.style.left=(dimensions.jobs[0]-922)/2+'px'
+  folder.style.top=(small?923:578)+'px'
+  files.forEach((f,i)=>{
+   const row=Math.floor(i/cols)
+   const scale=small?1.54:1.55
+   const x=(dimensions.jobs[0]-cols*cell)/2+(i%cols+.5)*cell-37*scale
+   const y=65+row*(small?292:248)+(row>=rows/2?(small?515:505):0)
+   if(!chosen.includes(f)){place(f,x,y);f.style.transform='scale('+scale+')'}
+  })
+  const ratio=Math.min(width,660)/1150
+  transformGroup(laptop,(width-2680*ratio)/2,0,ratio)
+  const wrapper=footer.querySelector('.art')
+  wrapper.style.height=(1080*ratio)+'px'
+
+ }else{
+  note.style.zIndex=''
+  footer.querySelector('.art').style.height=''
+  files.forEach(f=>{if(!chosen.includes(f))place(f,...home.get(f))})
+ }
+ chosen.forEach((f,i)=>{f.style.transform='';place(f,folder.offsetLeft+82+i*300,folder.offsetTop+142)})
+ updateScenes()
+}
+addEventListener('resize',responsiveLayout)
+reduced.addEventListener('change',responsiveLayout)
+responsiveLayout()
