@@ -1211,7 +1211,7 @@ function pin(id,travel,render){
  track.style.background=['format','result'].includes(id)?'white':'#007aff'
  element.before(track)
  track.append(element)
- const scene={element,track,render,progress:-1}
+ const scene={element,track,render,progress:-1,furthest:0}
  scenes.push(scene)
  return scene
 }
@@ -1479,8 +1479,9 @@ function updateScenes(){
   return clamp(-r.top/Math.max(1,r.height-innerHeight),1)
  })
  scenes.forEach((s,i)=>{
-  if(s.progress===values[i])return
-  s.progress=values[i]
+  s.furthest=Math.max(s.furthest,values[i])
+  if(s.progress===s.furthest)return
+  s.progress=s.furthest
   s.render(s.progress)
  })
 }
