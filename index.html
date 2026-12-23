@@ -266,6 +266,13 @@ dialog textarea,dialog button{max-width:100%}
  #faq .face p:first-child{font-size:32px}
  #faq [data-id="215:1299"]{scale:1.2;translate:75px 0}
 }
+#jobs .handle h2{font-size:27px}
+#jobs .file>span{font-size:9px}
+@media(orientation:portrait){
+ #jobs .handle h2{font-size:36px}
+ #jobs .file>span{font-size:11px}
+}
+#jobs .file:not(.saved):is(:hover,:focus-visible){z-index:4}
 
 </style><body><main><section id="home" style="--h:1080"><div class="art"><div style="background:#007aff;position:relative;width:100%;height:100%" data-id="313:908"><h1 style="position:absolute;font-weight:600;inset:9.11% 28.59% 62.09% 3.6%;line-height:155.201px;font-size:169.313px;color:white;text-transform:uppercase" data-id="313:909">
         Как выбрать<br>профессию?
@@ -1012,7 +1019,7 @@ signup.addEventListener('submit',event=>{
 const desktop=document.querySelector('.desktop')
 const folder=desktop.querySelector('.finder')
 const title=folder.querySelector('h2')
-const promptTitle=title.textContent
+const promptTitle='Избранные профессии'
 const statusText=folder.querySelector('[role=status]')
 const files=[...desktop.querySelectorAll('.file')]
 const home=new Map(files.map(f=>[f,[f.offsetLeft,f.offsetTop]]))
@@ -1580,46 +1587,47 @@ function layoutFiles(width) {
  const tall=innerHeight>width*1.07
  const compact=width<=680 && tall
  const portraitMode=tall&&!compact
- const w=compact?1010:portraitMode?1440:1920
- const h=compact?1910:portraitMode?1590:1080
+ const w=compact?1200:portraitMode?1440:1920
+ const h=compact?2180:portraitMode?1650:1080
  const z=width/w
  section.style.width=width+'px'
  section.style.height=h*z+'px'
  section.style.setProperty('--scale',z)
  desktop.style.width=w+'px'
  desktop.style.height=h+'px'
- place(folder,(w-922)/2,(h-468)/2)
- const slots=[]
- function row(count,top,scale,start=0,end=w,scatter=0){
-  for(let n=0;n<count;n++){
-   const shift=([-1,.65,0,1,-.38][n%5])*scatter
-   const x=start+(n+.5)*(end-start)/count
-   slots.push([x-37*scale,top+shift,scale])
-  }
- }
- if(compact){
-  for(const y of [31,256,481,1234,1459,1684])row(6,y,1.52,10,w-10,6)
- }else if(portraitMode){
-  for(const y of [54,315,1073,1332])row(8,y,1.56,14,w-14,14)
-  for(const y of [587,816]){
-   row(1,y,1.56,0,240)
-   row(1,y,1.56,w-240,w)
-  }
- }else{
-  row(10,48,1.27,103,w-103,8)
-  for(const y of [226,394,562,730]){
-   row(2,y,1.2,45,457,7)
-   row(2,y,1.2,w-457,w-45,7)
-  }
-  row(10,902,1.20,103,w-103,8)
- }
+ place(folder,(w-922)/2,tall?(h-468)/2:334)
+ // Indexed by the original file order. Keep the deliberate overlaps with the window.
+ const landscape=[
+ [1370,410],[590,500],[435,86],[740,500],[670,167],
+ [1363,188],[1640,380],[1502,379],[1580,504],[1446,526],
+ [1629,658],[1507,657],[1633,792],[1507,791],[1507,921],[1658,917],
+ [1365,768],[1368,918],[1233,875],[1127,765],[1003,749],[1008,900],
+ [858,730],[843,870],[707,876],[467,809],[601,781],[443,276],
+ [305,389],[434,589],[248,245],[1180,65],[1106,188],[980,49],[759,53],[817,202]]
+ const phone=[
+ [907,730],[91,1660],[168,112],[322,1730],[335,327],
+ [982,422],[1042,663],[750,540],[1033,910],[1034,1140],
+ [1033,1390],[860,1440],[1025,1625],[841,1690],[864,1950],[1036,1904],
+ [660,1330],[611,1925],[518,1700],[491,1465],[292,1500],[306,1952],
+ [220,1262],[115,1898],[60,1430],[680,1590],[457,1247],[200,733],
+ [30,840],[31,1060],[55,488],[937,136],[736,313],[704,48],[440,76],[529,506]]
+ const tablet=[
+ [1166,630],[48,1308],[224,76],[403,1260],[435,271],
+ [1124,299],[1290,537],[1146,457],[1290,725],[1163,796],
+ [1289,918],[1145,996],[1277,1094],[1118,1185],[1157,1428],[1300,1390],
+ [960,1023],[937,1415],[803,1230],[693,1070],[549,1030],[637,1380],
+ [368,1001],[349,1440],[163,1139],[190,1430],[514,1205],[193,493],
+ [59,659],[181,837],[73,336],[986,116],[851,307],[786,47],[549,81],[617,373]]
+ const slots=compact?phone:portraitMode?tablet:landscape
+ const scale=compact?1.64:portraitMode?1.28:1
  files.forEach((f,i)=>{
   const selected=chosen.indexOf(f)
+  f.hidden=!tall&&selected<0&&(i===1||i===3)
   if(selected>=0){
    f.style.transform=''
    place(f,folder.offsetLeft+82+selected*300,folder.offsetTop+149)
   }else{
-   const [x,y,scale]=slots[(i*13+2)%36]
+   const [x,y]=slots[i]
    f.style.transform='scale('+scale+')'
    place(f,x,y)
   }
