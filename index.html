@@ -285,6 +285,48 @@ dialog textarea,dialog button{max-width:100%}
 @media(min-width:1101px){body:not(.tablet) #end .newsletter{top:105px}}
 #home .hero-picture{height:1086px}
 
+/* mobile viewport */@media(max-width:680px) and (orientation:portrait){
+ #home{height:100vh!important;height:100dvh!important;min-height:135vw;background:#007aff;aspect-ratio:auto}
+ #home .art{--extra:calc(100vh / var(--scale) - 1980px);--space:max(0px,var(--extra))}
+ @supports(height:100dvh){#home .art{--extra:calc(100dvh / var(--scale) - 1980px)}}
+ #home h1{translate:0 calc(var(--space)*.20)}
+ #home [data-id="314:961"]{translate:0 calc(var(--space)*.32)}
+ #home [data-id="313:916"]{clip-path:polygon(0 0,100% 0,100% 100%,49% 100%,49% 55%,0 55%)}
+ #home .hero-picture{height:calc(1086px + min(340px,var(--space)*.52));translate:0 calc(var(--extra) - min(367.2px,var(--space)*.5616))}
+}
+@media(max-width:680px) and (orientation:portrait){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #home [data-id="313:910"]{display:flex!important;flex-wrap:nowrap;justify-content:space-between;gap:0!important;left:68.5px!important;width:1233px!important;top:32px!important;text-transform:none!important;font-weight:550!important;font-size:clamp(39px,calc(13px / var(--scale)),49px)!important}
+ #home [data-id="313:910"] a{display:flex;align-items:center;min-height:calc(44px / var(--scale));padding:0}
+ #home [data-id="313:912"] a{font-size:0}
+ #home [data-id="313:912"] a:before{content:'Задание';font-size:clamp(39px,calc(13px / var(--scale)),49px)}
+ #home h1{left:64px!important;top:232px!important;font-size:132px!important;letter-spacing:-.035em;line-height:1.04!important}
+ #home [data-id="314:961"]{left:68.5px!important;top:586px!important;padding:46px 58px!important;text-transform:none!important}
+ #home [data-id="314:960"]{font-size:clamp(40px,calc(14px / var(--scale)),52px)!important;text-transform:none!important}
+ #format [data-id="314:971"]{left:375px!important;width:1170px;font-size:clamp(39px,calc(15px / var(--scale)),56px)!important;line-height:1.39!important}
+ #time [data-id="235:2970"]{left:96px!important;font-size:96px!important}
+ #time [data-id="235:2973"]{right:96px!important;font-size:158px!important}
+ #time [data-id="235:2974"]{left:96px!important;width:1728px;font-size:clamp(56px,calc(15px / var(--scale)),80px)!important;line-height:1.36!important}
+ #notes [data-id="215:1378"]{font-size:clamp(30px,calc(13px / var(--scale) / 1.16),36px)!important;line-height:1.21!important;top:458px!important;left:605px!important;width:680px!important}
+ #example p,#example button{font-family:Inter,Arial,sans-serif!important}
+ #example :is([data-id="230:2673"],[data-id="230:2674"]){font-size:44px!important;letter-spacing:-1px}
+ #example :is([data-id="230:2675"],[data-id="230:2676"],[data-id="230:2677"]){font-size:clamp(27px,calc(15px / var(--scale) / 1.07),39px)!important}
+ #example button{font-size:clamp(26px,calc(14px / var(--scale) / 1.07),36px)!important}
+ #example [data-id="230:2674"]{top:33.7%!important}
+ #example [data-id="230:2675"]{top:43%!important}
+ #example [data-id="230:2676"]{top:47.35%!important}
+ #example [data-id="230:2677"]{top:51.7%!important}
+ #end .newsletter iframe{min-height:510px}
+ #result :is(button,p){font-family:Inter,Arial,sans-serif!important}
+ #result [data-id="254:1123"]{font-size:31px!important}
+ #home [data-id="314:961"]{min-height:calc(44px / var(--scale))}
+ #faq .face{font-size:40px;line-height:1.2}
+ #faq .answer{font-size:36px;line-height:1.18}
+ #end .newsletter h2{font-size:clamp(24px,6.6vw,32px)}
+ #end .newsletter{width:90%}
+ #end .newsletter a{font-size:14px}
+ dialog{font-size:15px;line-height:1.4}
+}
 </style><body><main><section id="home" style="--h:1080"><div class="art"><div style="background:#007aff;position:relative;width:100%;height:100%" data-id="313:908"><h1 style="position:absolute;font-weight:600;inset:9.11% 28.59% 62.09% 3.6%;line-height:155.201px;font-size:169.313px;color:white;text-transform:uppercase" data-id="313:909">
         Как выбрать<br>профессию?
       </h1><div style="position:absolute;background:white;display:flex;align-items:center;justify-content:center;left:76px;padding-inline:50px;padding-block:30px;border-radius:30px;top:465.92px" data-id="314:961"><p style="font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:30px;color:black;text-transform:uppercase;white-space:nowrap" data-id="314:960"><a href="#format">Как проходит проба</a></p></div><div style="position:absolute;display:flex;font-weight:600;align-items:center;justify-content:space-between;line-height:normal;left:76px;font-size:20px;color:white;top:57px;text-transform:uppercase;width:1769px;white-space:nowrap" data-id="313:910"><p style="position:relative;flex-shrink:0" data-id="313:911"><a href="#format">О пробе</a></p><p style="position:relative;flex-shrink:0" data-id="313:912"><a href="#example">Пример задания</a></p><p style="position:relative;flex-shrink:0" data-id="313:913"><a href="#faq">Вопросы</a></p><p style="position:relative;flex-shrink:0" data-id="313:914"><a href="#jobs">Профессии</a></p></div><div style="position:absolute;display:flex;height:2021.705px;align-items:center;justify-content:center;left:397.95px;top:-46.2px;width:1692.769px" data-id="313:916"><div style="scale:1 -1;flex:none;rotate:-173.55deg"><div style="height:1865.932px;position:relative;width:1492.745px"><img alt="" style="position:absolute;inset:0;object-fit:cover;width:100%;height:100%" fetchpriority="high" src="68cb4b43a54e120f.webp" /></div></div></div><div style="position:absolute;display:flex;inset:50.32% 53.26% 32.02% 37.87%;align-items:center;justify-content:center;container-type:size" data-id="313:918"><div style="flex:none;height:hypot(-42.1197cqw,73.5739cqh);rotate:27.08deg;width:hypot(57.8803cqw,26.4261cqh)"><div style="background:#28c840;position:relative;border-radius:8.931px;width:100%;height:100%"><p style="position:absolute;font-weight:600;line-height:normal;left:7.14px;font-size:4.019px;color:white;top:6.25px;white-space:nowrap" data-id="I313:918;1:5">
@@ -1641,6 +1683,15 @@ function layoutFiles(width) {
  })
 }
 
+function bindShortWords(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ while(walker.nextNode()){
+  const node=walker.currentNode
+  const next=node.data.replace(/(^|[\s(«])((?:в|во|к|ко|о|об|от|до|за|на|для|с|со|у|из|по|под|без|при|про|над|через|и|а|не|но|или|что|как|вот|90)) +(?=\S)/giu,'$1$2\u00a0')
+  if(next!==node.data)node.data=next
+ }
+}
+document.querySelectorAll('#format [data-id="314:971"],#time [data-id="235:2974"],#notes [data-id="215:1378"],#faq .face,#example p,#result button').forEach(bindShortWords)
 function responsiveLayout(){
  const width=document.documentElement.clientWidth
  const tablet=width>=568&&width<=680&&width>innerHeight||width>680&&(width<=1199||width<=1366&&(width/innerHeight<=1.51||matchMedia('(pointer:coarse)').matches))
@@ -1686,7 +1737,7 @@ function responsiveLayout(){
  files.forEach(f=>f.style.transform='')
  if(narrow){
   if(small)transformGroup(coverArt,-655,815,1.08)
-  transformGroup(wordGroup,-310,-107)
+  transformGroup(wordGroup,small?-303:-310,-107)
   detail.style.marginLeft='-310px'
   transformGroup(note,-452,-22,1.16)
   note.style.zIndex=1
@@ -1699,7 +1750,7 @@ function responsiveLayout(){
   phone.style.transform='translate(-395px,'+(dimensions.faq[1]-1110)+'px)'
   notices.forEach((b,i)=>{
    const row=Math.floor(i/2)
-   Object.assign(b.style,{left:(i%2?666:34)+'px',width:'480px',height:(small?372:373)+'px',top:(72+row*(small?505:513)+(i%2?105:0))+'px'})
+   Object.assign(b.style,{left:(i%2?(small?641:666):(small?59:34))+'px',width:'480px',height:(small?372:373)+'px',top:(72+row*(small?505:513)+(i%2?105:0))+'px'})
   })
   const ratio=Math.min(width,660)/1150
   transformGroup(laptop,(width-2680*ratio)/2,0,ratio)
@@ -1741,6 +1792,14 @@ if(location.hostname==='sergeenkovapolina43-lang.github.io'){
  tag.async=true
  tag.src='https://mc.yandex.ru/metrika/tag.js?id=115383367'
  document.head.append(tag)
- ym(115383367,'init',{ssr:true,clickmap:true,webvisor:false,referrer:document.referrer,url:location.origin+location.pathname,accurateTrackBounce:true,trackLinks:true})
+ const landing=new URL(location.pathname,location.origin)
+ const source=new URLSearchParams(location.search).get('utm_source')
+ if(source==='telegram'||source==='dzen'){
+  landing.searchParams.set('utm_source',source)
+  landing.searchParams.set('utm_medium','social')
+  landing.searchParams.set('utm_campaign','smena')
+  if(source==='telegram'&&new URLSearchParams(location.search).get('utm_content')==='smenaservis')landing.searchParams.set('utm_content','smenaservis')
+ }
+ ym(115383367,'init',{ssr:true,clickmap:true,webvisor:false,referrer:document.referrer,url:landing.href,accurateTrackBounce:true,trackLinks:true})
 }
 </script></body></html>
