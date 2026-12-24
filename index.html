@@ -472,6 +472,21 @@ body,button,input,textarea,select{font-family:var(--type-font)}
 
 #end #newsletter .form-report {display:block!important;position:static!important;padding:0!important;margin:6px 0 0!important;background:none!important;border:0!important;border-radius:0!important;color:rgba(255,255,255,.8)!important;font:400 11px/1.35 Inter,Arial,sans-serif!important;text-align:right!important;text-decoration:none!important;width:auto!important;height:auto!important;box-shadow:none!important;}
 
+
+/* FAQ: staggered reveal, responsive spacing and intentional depth. */
+#faq [data-id="215:1299"]{z-index:2;pointer-events:none;transform-origin:0 0!important;scale:1!important;translate:0 0!important}
+#faq .notice{z-index:3}
+#faq .notice-pink{z-index:1}
+#faq .notice-pink .face{color:#fff;padding-right:65px}
+#faq .notice-pink .face p:first-child{color:#fff}
+#faq .notice.faq-awaiting{opacity:0;pointer-events:none}
+#faq .notice:focus-visible{z-index:4}
+body #faq.faq-compact .face{font-size:42px!important;line-height:1.16!important;padding:30px 32px}
+body #faq.faq-compact .face p:first-child{font-size:30px!important;margin-bottom:15px}
+body #faq.faq-compact .answer{font-size:37px!important;line-height:1.2!important}
+body #faq.faq-compact .notice-pink .face{padding-right:36px}
+body #faq.faq-tablet-portrait .notice-pink .face{padding-right:72px}
+@media(prefers-reduced-motion:reduce){#faq .notice.faq-awaiting{opacity:1;pointer-events:auto}}
 </style><body><main><section id="home" style="--h:1080"><div class="art"><div style="background:#007aff;position:relative;width:100%;height:100%" data-id="313:908"><h1 style="position:absolute;font-weight:600;inset:9.11% 28.59% 62.09% 3.6%;line-height:155.201px;font-size:169.313px;color:white;text-transform:uppercase" data-id="313:909">
         Как выбрать<br>профессию?
       </h1><div style="position:absolute;background:white;display:flex;align-items:center;justify-content:center;left:76px;padding-inline:50px;padding-block:30px;border-radius:30px;top:465.92px" data-id="314:961"><p style="font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:30px;color:black;text-transform:uppercase;white-space:nowrap" data-id="314:960"><a href="#format">Как проходит проба</a></p></div><div style="position:absolute;display:flex;font-weight:600;align-items:center;justify-content:space-between;line-height:normal;left:76px;font-size:20px;color:white;top:57px;text-transform:uppercase;width:1769px;white-space:nowrap" data-id="313:910"><p style="position:relative;flex-shrink:0" data-id="313:911"><a href="#format">О пробе</a></p><p style="position:relative;flex-shrink:0" data-id="313:912"><a href="#example">Пример задания</a></p><p style="position:relative;flex-shrink:0" data-id="313:913"><a href="#faq">Вопросы</a></p><p style="position:relative;flex-shrink:0" data-id="313:914"><a href="#jobs">Профессии</a></p></div><div style="position:absolute;display:flex;height:2021.705px;align-items:center;justify-content:center;left:397.95px;top:-46.2px;width:1692.769px" data-id="313:916"><div style="scale:1 -1;flex:none;rotate:-173.55deg"><div style="height:1865.932px;position:relative;width:1492.745px"><img alt="" style="position:absolute;inset:0;object-fit:cover;width:100%;height:100%" fetchpriority="high" src="68cb4b43a54e120f.webp" /></div></div></div><div style="position:absolute;display:flex;inset:50.32% 53.26% 32.02% 37.87%;align-items:center;justify-content:center;container-type:size" data-id="313:918"><div style="flex:none;height:hypot(-42.1197cqw,73.5739cqh);rotate:27.08deg;width:hypot(57.8803cqw,26.4261cqh)"><div style="background:#28c840;position:relative;border-radius:8.931px;width:100%;height:100%"><p style="position:absolute;font-weight:600;line-height:normal;left:7.14px;font-size:4.019px;color:white;top:6.25px;white-space:nowrap" data-id="I313:918;1:5">
@@ -1159,7 +1174,7 @@ questions.forEach((question,i)=>{
  const number=question.previousElementSibling
  const box=number.previousElementSibling
  const card=document.createElement('button')
- card.className='notice'
+ card.className='notice'+(i===2?' notice-pink':'')
  card.style.cssText=box.style.cssText
  card.style.setProperty('--paper',box.style.background)
  card.style.background='transparent'
@@ -1704,6 +1719,80 @@ const wordGroup=group([get('230:2213')])
 const phone=get('215:1299')
 const notices=[...document.querySelectorAll('.notice')]
 const basePositions=notices.map(b=>b.style.cssText)
+
+function layoutFaq(width,tablet,wide){
+ const section=document.getElementById('faq')
+ const compact=width<=680&&!wide
+ const portraitTablet=tablet&&!wide
+ const landscape=tablet||width<=1100
+ let W,H,phoneRect,slots
+ if(compact||width<=567){
+  // Separate the upper and lower notifications from the big central phone.
+  // The pink card is tucked behind only the phone's top edge.
+  W=1180;H=2000;phoneRect=[-5,640,1250,937]
+  slots=[[55,60,515,330],[610,100,515,330],[55,460,515,320],[610,480,515,300],[55,1515,515,340],[610,1600,515,320]]
+ }else if(portraitTablet){
+  W=1200;H=1690;phoneRect=[40,340,1270,952]
+  slots=[[45,65,415,250],[730,90,415,250],[45,500,415,270],[755,350,400,255],[45,1100,415,260],[730,1370,415,255]]
+ }else if(landscape){
+  W=1600;H=1080;phoneRect=[76,36,1449,1086]
+  slots=[[76,95,420,243],[1092,130,420,243],[76,401,440,243],[1135,435,420,243],[107,737,420,243],[1055,766,420,243]]
+ }else{
+  W=1920;H=1080;phoneRect=[280.74,48,1449,1086]
+  slots=[[226,211,471,205],[1026.6,186,440,205],[308.74,456,440,205],[1246.6,420,440,205],[432.98,799,440,205],[1304.6,813,440,205]]
+ }
+ section.classList.toggle('faq-compact',compact||width<=567)
+ section.classList.toggle('faq-tablet-portrait',portraitTablet)
+ const z=width/W
+ section.style.setProperty('--h',H)
+ section.style.setProperty('--scale',z)
+ section.style.width=width+'px'
+ section.style.height=H*z+'px'
+ section.querySelector('.art').style.top='0'
+ const [x,y,w,h]=phoneRect
+ Object.assign(phone.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',transform:'none'})
+ notices.forEach((card,i)=>{
+  const [left,top,width,height]=slots[i]
+  Object.assign(card.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'})
+ })
+}
+
+// Animate each notification when scrolling brings it into view. The card
+// wrapper moves, so the existing flip animation on its faces stays intact.
+function initFaqReveal(){
+ if(reduced.matches||!('IntersectionObserver' in window))return
+ const seen=new Set()
+ let observer
+ function reveal(card,instant=false){
+  if(seen.has(card))return
+  seen.add(card)
+  observer.unobserve(card)
+  card.classList.remove('faq-awaiting')
+  if(!instant&&!reduced.matches){
+   const order=notices.indexOf(card)
+   card.animate([
+    {opacity:0,transform:'translateY(35px) scale(.96)'},
+    {opacity:1,transform:'translateY(-3px) scale(1.005)',offset:.76},
+    {opacity:1,transform:'translateY(0) scale(1)'}
+   ],{duration:540,delay:(order%3)*85,easing:'cubic-bezier(.22,.7,.25,1)',fill:'backwards'})
+  }
+ }
+ observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting)reveal(entry.target)
+ },{threshold:.12,rootMargin:'0px 0px -3% 0px'})
+ for(const card of notices){
+  card.classList.add('faq-awaiting')
+  observer.observe(card)
+  card.addEventListener('focusin',()=>reveal(card,true),{once:true})
+ }
+ reduced.addEventListener('change',()=>{
+  if(reduced.matches)for(const card of notices){
+   reveal(card,true)
+   card.getAnimations().forEach(a=>a.cancel())
+  }
+ })
+}
+
 function transformGroup(el,x,y,s=1){
  el.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'
 }
@@ -1908,12 +1997,14 @@ function responsiveLayout(){
   files.forEach(f=>{if(!chosen.includes(f))place(f,...home.get(f))})
  }
  if(tablet)tabletLayout(width,wide)
+ layoutFaq(width,tablet,wide)
  layoutFiles(width)
  updateScenes()
 }
 addEventListener('resize',responsiveLayout)
 reduced.addEventListener('change',responsiveLayout)
 responsiveLayout()
+initFaqReveal()
 
 function loadPortraits(images){
  for(const el of document.querySelectorAll('img[data-photo]')){
