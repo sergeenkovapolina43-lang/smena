@@ -455,7 +455,21 @@ body,button,input,textarea,select{font-family:var(--type-font)}
 .tablet.wide #end #newsletter{width:88%!important;margin:32px auto!important}
 
 /* Clip the embedded service footer only. */
-#end #newsletter iframe {clip-path:inset(0 0 58px 0);margin-bottom:-58px!important;}
+/* The Yandex iframe footer has two lines below 445px, one above.
+   Keep the controls untouched, including the checkbox and submit button. */
+#end #newsletter {container-type:inline-size;}
+#end #newsletter iframe {zoom:1!important;clip-path:inset(0 0 58px 0);margin-bottom:-58px!important;}
+@container (max-width:444px) {
+  #end #newsletter iframe {clip-path:inset(0 0 76px 0);margin-bottom:-76px!important;}
+}
+/* A tablet gets a centered, larger laptop beneath the form in both orientations. */
+.tablet #end,.tablet.wide #end{
+ display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;
+ aspect-ratio:auto;min-height:0;
+}
+.tablet #end #newsletter,.tablet.wide #end #newsletter{width:min(88%,560px)!important;margin:32px auto 12px!important;}
+.tablet #end .art,.tablet.wide #end .art{position:relative;width:100%;align-self:center;overflow:clip;transform:none;}
+
 #end #newsletter .form-report {display:block!important;position:static!important;padding:0!important;margin:6px 0 0!important;background:none!important;border:0!important;border-radius:0!important;color:rgba(255,255,255,.8)!important;font:400 11px/1.35 Inter,Arial,sans-serif!important;text-align:right!important;text-decoration:none!important;width:auto!important;height:auto!important;box-shadow:none!important;}
 
 </style><body><main><section id="home" style="--h:1080"><div class="art"><div style="background:#007aff;position:relative;width:100%;height:100%" data-id="313:908"><h1 style="position:absolute;font-weight:600;inset:9.11% 28.59% 62.09% 3.6%;line-height:155.201px;font-size:169.313px;color:white;text-transform:uppercase" data-id="313:909">
@@ -1756,9 +1770,9 @@ function tabletLayout(width,wide){
  notices.forEach((b,i)=>Object.assign(b.style,{left:xs[i]+'px',top:ys[i]+'px',width:wide?'420px':'415px',height:wide?'243px':'259px'}))
  const footer=document.getElementById('end')
  if(signup.parentElement!==footer)footer.prepend(signup)
- const ratio=(wide?width*.55:Math.min(width,700))/1150
- transformGroup(laptop,((wide?width*.55:width)-2680*ratio)/2,0,ratio)
- footer.querySelector('.art').style.height=1080*ratio+'px'
+ const ratio=Math.min(width*.92,1000)/1178.442
+ transformGroup(laptop,(width-2682.742*ratio)/2,-65*ratio,ratio)
+ footer.querySelector('.art').style.height=1015*ratio+'px'
 }
 
 // Fixed Finder window with free space around it in both orientations.
