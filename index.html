@@ -368,6 +368,52 @@ dialog textarea,dialog button{max-width:100%}
  #home .hero-picture{overflow:visible}
  #home{min-height:145vw}
 }
+/* Smena — unified typography (1920 px artboard).
+   Interactive miniature cards retain their proportional lettering.
+   Responsive artboards retain independent scale for legible phone/tablet text. */
+:root{
+ --type-display:152px;
+ --type-h1:96px;
+ --type-h2:48px;
+ --type-body:28px;
+ --type-label:20px;
+ --type-font:Inter,Arial,sans-serif;
+ --type-regular:400;
+ --type-semibold:600;
+ --type-bold:700;
+}
+body,button,input,textarea,select{font-family:var(--type-font)}
+#example :is(p,button),#result :is(p,button){font-family:var(--type-font)!important}
+#home h1{font-weight:var(--type-semibold)}
+#format :is([data-id="215:1548"],[data-id="230:2211"],[data-id="230:2212"]),#time [data-id="235:2970"]{font-weight:var(--type-bold)}
+#format [data-id="314:971"],#time [data-id="235:2974"],#notes [data-id="215:1378"],#example :is([data-id="230:2675"],[data-id="230:2676"],[data-id="230:2677"],[data-id="230:2693"],[data-id="230:2694"],[data-id="230:2702"]),#result :is([data-id="254:1117"],[data-id="254:1119"],[data-id="254:1121"]),.answer{font-weight:var(--type-regular)!important}
+#example :is([data-id="230:2673"],[data-id="230:2674"]),#result :is([data-id="254:1114"],[data-id="254:1115"]){font-weight:var(--type-bold)!important}
+#example button,#result [data-id="254:1123"],#home [data-id="314:960"],#home [data-id="313:910"],#end #newsletter h2{font-weight:var(--type-semibold)!important}
+@media(min-width:1200px){
+ body:not(.tablet) #home h1{font-size:var(--type-display)!important}
+ body:not(.tablet) #format :is([data-id="215:1548"],[data-id="230:2211"],[data-id="230:2212"]){font-size:var(--type-h1)!important}
+ body:not(.tablet) #time [data-id="235:2970"]{font-size:var(--type-h2)!important;line-height:1.10!important}
+ body:not(.tablet) #format [data-id="314:971"],body:not(.tablet) #time [data-id="235:2974"]{font-size:var(--type-body)!important;line-height:1.2!important}
+ body:not(.tablet) #time [data-id="235:2974"]{top:84%;bottom:2%;right:1.75%;left:72.24%}
+ body:not(.tablet) #notes [data-id="215:1378"]{font-size:var(--type-body)!important;line-height:1.24!important}
+ body:not(.tablet) #notes [data-id="215:1363"]{font-size:var(--type-body)!important}
+ body:not(.tablet) #example :is([data-id="230:2673"],[data-id="230:2674"]){font-size:var(--type-h2)!important}
+ body:not(.tablet) #example :is([data-id="230:2675"],[data-id="230:2676"],[data-id="230:2677"],[data-id="230:2693"],[data-id="230:2694"]){font-size:var(--type-body)!important}
+ body:not(.tablet) #result :is([data-id="254:1114"],[data-id="254:1115"],[data-id="254:1117"],[data-id="254:1119"],[data-id="254:1121"]){font-size:var(--type-body)!important}
+ body:not(.tablet) #faq .face,body:not(.tablet) #faq .answer{font-size:var(--type-body)!important;line-height:1.2}
+ body:not(.tablet) #faq .face p:first-child{font-size:var(--type-label)}
+ body:not(.tablet) #home [data-id="313:910"],body:not(.tablet) #home [data-id="314:960"],body:not(.tablet) #example :is([data-id="230:2667"],[data-id="230:2669"],[data-id="230:2670"],[data-id="230:2671"],[data-id="230:2672"],[data-id="230:2689"],[data-id="230:2696"],[data-id="230:2701"],[data-id="230:2702"],[data-id="230:2716"],[data-id="230:2721"],[data-id="230:2726"]),body:not(.tablet) #result [data-id="254:1112"],body:not(.tablet) #result .result-feedback{font-size:var(--type-label)!important}
+ body:not(.tablet) #example :is([data-id="230:2679"],[data-id="230:2681"]),body:not(.tablet) #result [data-id="254:1123"]{font-size:var(--type-label)!important}
+ body:not(.tablet) #example [data-id="230:2691"],body:not(.tablet) #end #newsletter h2,body:not(.tablet) #jobs .handle h2{font-size:var(--type-body)!important}
+}
+/* Main reading copy on smaller artboards uses the same optical target.
+   Keep the tighter in-window text coordinates and existing responsive layout. */
+@media(max-width:680px) and (orientation:portrait){
+ #format [data-id="314:971"],#time [data-id="235:2974"]{font-size:clamp(28px,calc(15px / var(--scale)),80px)!important;line-height:1.35!important}
+ #notes [data-id="215:1378"]{font-size:clamp(28px,calc(14px / var(--scale) / 1.16),36px)!important}
+ #example :is([data-id="230:2675"],[data-id="230:2676"],[data-id="230:2677"]){font-size:clamp(28px,calc(15px / var(--scale) / 1.07),39px)!important}
+}
+
 </style><body><main><section id="home" style="--h:1080"><div class="art"><div style="background:#007aff;position:relative;width:100%;height:100%" data-id="313:908"><h1 style="position:absolute;font-weight:600;inset:9.11% 28.59% 62.09% 3.6%;line-height:155.201px;font-size:169.313px;color:white;text-transform:uppercase" data-id="313:909">
         Как выбрать<br>профессию?
       </h1><div style="position:absolute;background:white;display:flex;align-items:center;justify-content:center;left:76px;padding-inline:50px;padding-block:30px;border-radius:30px;top:465.92px" data-id="314:961"><p style="font-weight:600;line-height:normal;position:relative;flex-shrink:0;font-size:30px;color:black;text-transform:uppercase;white-space:nowrap" data-id="314:960"><a href="#format">Как проходит проба</a></p></div><div style="position:absolute;display:flex;font-weight:600;align-items:center;justify-content:space-between;line-height:normal;left:76px;font-size:20px;color:white;top:57px;text-transform:uppercase;width:1769px;white-space:nowrap" data-id="313:910"><p style="position:relative;flex-shrink:0" data-id="313:911"><a href="#format">О пробе</a></p><p style="position:relative;flex-shrink:0" data-id="313:912"><a href="#example">Пример задания</a></p><p style="position:relative;flex-shrink:0" data-id="313:913"><a href="#faq">Вопросы</a></p><p style="position:relative;flex-shrink:0" data-id="313:914"><a href="#jobs">Профессии</a></p></div><div style="position:absolute;display:flex;height:2021.705px;align-items:center;justify-content:center;left:397.95px;top:-46.2px;width:1692.769px" data-id="313:916"><div style="scale:1 -1;flex:none;rotate:-173.55deg"><div style="height:1865.932px;position:relative;width:1492.745px"><img alt="" style="position:absolute;inset:0;object-fit:cover;width:100%;height:100%" fetchpriority="high" src="68cb4b43a54e120f.webp" /></div></div></div><div style="position:absolute;display:flex;inset:50.32% 53.26% 32.02% 37.87%;align-items:center;justify-content:center;container-type:size" data-id="313:918"><div style="flex:none;height:hypot(-42.1197cqw,73.5739cqh);rotate:27.08deg;width:hypot(57.8803cqw,26.4261cqh)"><div style="background:#28c840;position:relative;border-radius:8.931px;width:100%;height:100%"><p style="position:absolute;font-weight:600;line-height:normal;left:7.14px;font-size:4.019px;color:white;top:6.25px;white-space:nowrap" data-id="I313:918;1:5">
